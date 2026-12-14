@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+</head>
+<body>
+<h2>Sign up</h2>
+<form th:action="@{/signup}" th:object="${member}" method="post">
+    <div>
+        ID: <input type="text" th:field="*{id}" required />
+    </div>
+    <div>
+        PW: <input type="password" th:field="*{password}" required />
+    </div>
+    <div>
+        First Name: <input type="text" th:field="*{firstName}" required />
+    </div>
+    <div>
+        Last Name: <input type="text" th:field="*{lastName}" required />
+    </div>
+    <div>
+        Phone number: <input type="number" th:field="*{phoneNum}" />
+    </div>
+    <div>
+        address: <input type="text" th:field="*{address}" />
+    </div>
+    <button type="submit">submit</button>
+</form>
+<br>
+<a href="/login">back to login page</a>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit info</title>
+</head>
+<body>
+<h2>Edit Personal Information (<span th:text="${member.username}"></span>)</h2>
+<form th:action="@{/manager/member/edit/{id}(id=${member.id})}" method="post">
+    <div>
+        First Name: <input type="text" name="firstName" th:value="${member.firstName}" required />
+    </div>
+    <div>
+        Last Name: <input type="text" name="lastName" th:value="${member.lastName}" required />
+    </div>
+    <div>
+        Phone Number: <input type="number" name="phoneNum" th:value="${member.phoneNum}" required />
+    </div>
+    <div>
+        Address: <input type="text" name="address" th:value="${member.address}" required />
+    </div>
+    <div>
+        Role:
+        <select name="role">
+            <option value="EMPLOYEE" th:selected="${member.role == 'EMPLOYEE'}">EMPLOYEE</option>
+            <option value="MANAGER" th:selected="${member.role == 'MANAGER'}">MANAGER</option>
+        </select>
+    </div>
+    <button type="submit">save</button>
+    <button type="button" onclick="location.href='/manager'">cancel</button>
+</form>
+</body>
+</html>

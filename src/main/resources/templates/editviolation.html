@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit violation</title>
+</head>
+<body>
+<h2>Edit violation (id: <span th:text="${violation.id}"></span>)</h2>
+<form th:action="@{/manager/violation/edit/{id}(id=${violation.id})}" method="post">
+    <div>
+        Type: <input type="text" name="type" th:value="${violation.type}" required />
+    </div>
+    <div>
+        Date: <input type="date" name="date" th:value="${violation.date}" required />
+    </div>
+    <div>
+        Time: <input type="time" name="time" th:value="${violation.time}" required />
+
+    </div>
+    <div>
+        Memo: <input type="text" name="memo" th:value="${violation.memo}">
+    </div>
+    <button type="submit">save</button>
+    <button type="button" onclick="location.href='/manager'">cancel</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Violation record</title>
+</head>
+<a href="/login">Log out</a>
+<body>
+<h2>Personal info</h2>
+<p>ID: <span th:text="${user.username}"></span></p>
+<p>Role: <span th:text="${user.role}"></span></p>
+<p>Phone Number: <span th:text="${user.phoneNum}"></span></p>
+<p>Address: <span th:text="${user.address}"></span></p>
+
+<hr>
+
+<h2>Violation record</h2>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Violation ID</th>
+        <th>Type</th>
+        <th>Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(violations)}">
+        <td colspan="3">None.</td>
+    </tr>
+    <tr th:each="v, stat : ${violations}">
+        <td th:text="${stat.count}"></td>
+        <td th:text="${v.type}"></td>
+        <td th:text="${v.date + ' ' + v.time}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

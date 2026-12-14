@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>매니저 관리 페이지</title>
+</head>
+<body>
+<h2>HR incident record (<span th:text="${loginUser.id}"></span>님)</h2>
+<a href="/login">Log out</a>
+
+<hr>
+
+<h3>Employee list</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>user Id</th>
+        <th>name</th>
+        <th>Role</th>
+        <th>PhoneNum</th>
+        <th>Address</th>
+        <th>Edit</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="m : ${members}">
+        <td th:text="${m.id}"></td>
+        <td>
+            <a th:href="@{/member/detail(username=${m.username})}" th:text="${m.firstName + ' ' + m.lastName}"></a>
+        </td>
+        <td th:text="${m.role}"></td>
+        <td th:text="${m.phoneNum}"></td>
+        <td th:text="${m.address}"></td>
+        <td>
+            <a th:href="@{/manager/member/edit/{id}(id=${m.id})}">Edit</a>
+            <form th:action="@{/manager/member/terminated/{id}(id=${m.id})}" method="post" style="display:inline;"
+                  onsubmit="return confirm('Terminate?');">
+                <button type="submit">Terminate</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<h3>Add Violation </h3>
+<form th:action="@{/manager/violation/add}" method="post">
+    Employee:
+    <select name="employeeId" required>
+        <option value="" disabled selected>-- Select Employee --</option>
+        <option th:each="m : ${members}" th:value="${m.id}" th:text="${m.firstName +' '+ m.lastName + ' (ID:' + m.id + ')'}"></option>
+    </select>
+    Violation:
+    <select name = "type" required >
+        <option value="" disabled selected>-- Select Violation --</option>
+        <option value="Late">Late</option>
+        <option value="Absent">Absent</option>
+        <option value="Dress Code">Dress Code</option>
+        <option value="Insubordination">Insubordination</option>
+        <option value="Other">Other</option>
+    </select>
+
+    Date: <input type="date" id="dateInput" name="date" required />
+    <label style="font-size: 10px;"><input type="checkbox" id="todayCheck" onchange="setToday()"> Today</label>
+
+    Time: <input type="time" id="timeInput" name="time" required />
+    <label style="font-size: 10px;"><input type="checkbox" id="nowCheck" onchange="setNow()"> Now</label>
+
+    Memo: <input type="text" name="memo" placeholder="Optional" style="width: 150px;">
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>Violation list</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>violation ID</th>
+        <th>user ID</th>
+        <th>name</th>
+        <th>manager </th>
+        <th>violation</th>
+        <th>date</th>
+        <th>time</th>
+        <th>memo</th>
+        <th>edit</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(violations)}">
+        <td colspan="7">None.</td>
+    </tr>
+    <tr th:each="v : ${violations}">
+        <td th:text="${v.id}"></td>
+        <td th:text="${v.employeeId}"></td>
+        <td>
+            <span th:each="m : ${members}"
+                  th:if="${m.id == v.employeeId}"
+                  th:text="${m.firstName + ' ' + m.lastName}"></span>
+            <span th:each="r : ${terminatedMembers}"
+                  th:if="${r.id == v.employeeId}"
+                  th:text="${r.firstName + ' ' + r.lastName + ' (Terminated)'}"></span>
+        </td>
+        <td>
+            <span th:each="m : ${members}"
+                  th:if="${m.id == v.managerId}"
+                  th:text="${m.firstName + ' ' + m.lastName}"></span>
+            <span th:each="r : ${terminatedMembers}"
+                  th:if="${r.id == v.managerId}"
+                  th:text="${r.firstName + ' ' + r.lastName}"></span>
+        </td>
+        <td th:text="${v.type}"></td>
+        <td th:text="${v.date}"></td>
+        <td th:text="${v.time}"></td>
+        <td th:text="${v.memo}"></td>
+        <td>
+            <a th:href="@{/manager/violation/edit/{id}(id=${v.id})}">edit</a>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<hr>
+
+<!-- 2. 페이지 하단: 퇴사자 보관함 -->
+<details>
+    <summary style="cursor: pointer; font-weight: bold; font-size: 1.1em;">
+        Resigned Employees (<span th:text="${#lists.size(terminatedMembers)}">0</span>)
+    </summary>
+
+    <table border="1" style="margin-top: 10px; color: #555;">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${terminatedMembers}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.firstName + ' ' + r.lastName}"></td>
+            <td th:text="${r.username}"></td>
+            <td th:text="${r.role}"></td>
+            <td th:text="${r.phoneNum}"></td>
+            <td>
+                <form th:action="@{/manager/member/restore/{id}(id=${r.id})}" method="post" style="display:inline;">
+                    <button type="submit">Restore</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</details>
+<script>
+    function setToday() {
+        const dateInput = document.getElementById('dateInput');
+        const checkBox = document.getElementById('todayCheck');
+        if (checkBox.checked) {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth()+1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            dateInput.value = `${year}-${month}-${day}`;
+        } else {
+            dateInput.value = '';
+        }
+    }
+
+    function setNow() {
+        const timeInput = document.getElementById('timeInput');
+        const checkBox = document.getElementById('nowCheck');
+        if (checkBox.checked) {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            timeInput.value = `${hours}:${minutes}`;
+        } else {
+            timeInput.value = '';
+        }
+    }
+</script>
+</body>
+</html>
