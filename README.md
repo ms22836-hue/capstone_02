@@ -6,9 +6,12 @@ Repository: https://github.com/ms22836-hue/capstone_02.git
 - Java: 17+ (check your project JDK)
 - MySQL
 - Database: Start your local MySQL server, create the database
-- Environment Variables (.env): You must create a local MySQL server first and put that server's username and password into .env so the application can run. 
-  DB_USERNAME=your_local_mysql_username
-  DB_PASSWORD=your_local_mysql_password
+- Environment Variables (.env): 
+1. You must create a local MySQL server first 
+2. database use query CREATE DATABASE my_project_db;
+3. put that server's username and password into .env like ex) so the application can run. 
+ Ex)  DB_USERNAME=your_local_mysql_username
+      DB_PASSWORD=your_local_mysql_password
 
 
 
