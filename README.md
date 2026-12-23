@@ -1,21 +1,25 @@
-# HR Incident Record
+Small Business HR incident system
 
-## Summary
-This is a web application for recording HR incidents. You can add and manage your employee's information and violations in the database. In addition, this app allows you to terminate employees and restore with their records.
+Repository: https://github.com/ms22836-hue/capstone_02.git
 
-## Technology Stack
-#Backend: Java, Spring Boot
-#Frontend: Thymeleaf, HTML
-#Database: MySql
-#Build Tool: IntelliJ IDEA
+## Prerequisites & Setup
+- Java: 17+ (check your project JDK)
+- MySQL
+- Database: Start your local MySQL server, create the database
+- Environment Variables (.env): You must create a local MySQL server first and put that server's username and password into .env so the application can run. 
+  DB_USERNAME=your_local_mysql_username
+  DB_PASSWORD=your_local_mysql_password
 
-## How to Run
-1. Please sign up with username "owner5825", It will be resister as a manager role account. There is employee role and manager role but, only a manager role account can change account's role. 
 
-2. All employees can sign up their account with their information. But only a manager role account can terminate or restore an account.
 
-3. when you add violation record, choose the employee and violation type you can use checkboxes "today" and "now". You can also choose any date and time manually.
+## Test Accounts (Initial Seed Data)
+Initial accounts are seeded on first run (for example, owner5825 as MANAGER, along with test1 for testing):
+- Manager: owner5825 / pw 0000(role: MANAGER) 
+- Employee: test1 / pw 1111(role: EMPLOYEE)  
 
-4. when you click edit, You can edit the employee's information and violations 
-
-5. An employee role account only see their violations record. Manager role account can see all employees violations.
+## How to Run & Usage
+1. Log in with the seeded MANAGER account (owner5825) rather than signing up again with owner5825. Both EMPLOYEE and MANAGER roles exist, but only a MANAGER account can change an account's role.
+2. Additional employees can sign up with their information, but only a MANAGER account can terminate or restore an account.
+3. When adding a violation record, select the employee and violation type. You can use the "Today" and "Now" checkboxes or choose any date and time manually.
+4. When you click Edit, you can update the employee's information and violation records.
+5. An EMPLOYEE account can only view its own violation records, while a MANAGER account can view all employees' violations.

@@ -28,5 +28,5 @@ CREATE TABLE IF NOT EXISTS violations (
 INSERT IGNORE INTO users (username, role, first_name, last_name, password, phone_num, address, status) VALUES
   ('owner5825', 'Manager', 'David', 'Kim', '0000', '12345678', '123 st', 'Active'),
   ('test1', 'Employee', 'David', 'Beckham', '1111', '1033334444', '456 st', 'Active'),
-  ('test2', 'Employee', 'Lionel', 'Messi', '2222', '1044433333', '789 st', 'Active');
+
 
